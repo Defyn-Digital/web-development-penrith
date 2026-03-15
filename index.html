@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Development Penrith | Defyn – Your Digital Partner</title>
+  <meta name="description" content="Award-winning web development agency in Penrith, NSW. We design, build and support high-performance websites that grow your business. Get a free consult today." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       CURSOR
+  ============================================================ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ============================================================
+       NOISE OVERLAY
+  ============================================================ -->
+  <div class="noise"></div>
+
+  <!-- ============================================================
+       NAV
+  ============================================================ -->
+  <header class="nav" id="nav">
+    <a href="https://defyn.com.au" class="nav__logo" target="_blank" rel="noopener">
+      <svg width="110" height="32" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="26" font-family="Plus Jakarta Sans, Arial" font-weight="800" font-size="28" fill="currentColor" letter-spacing="-1">defyn</text>
+        <circle cx="104" cy="8" r="5" fill="#cbfcc4"/>
+      </svg>
+    </a>
+    <nav class="nav__links">
+      <a href="#services">Services</a>
+      <a href="#approach">Approach</a>
+      <a href="#work">Work</a>
+      <a href="#contact" class="nav__cta">Start a Project</a>
+    </nav>
+    <button class="nav__burger" id="navBurger" aria-label="Menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- Mobile Nav -->
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#services" class="mobile-nav__link">Services</a>
+    <a href="#approach" class="mobile-nav__link">Approach</a>
+    <a href="#work" class="mobile-nav__link">Work</a>
+    <a href="#contact" class="mobile-nav__link mobile-nav__cta">Start a Project</a>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section class="hero" id="hero">
+    <div class="hero__bg">
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__orb hero__orb--3"></div>
+      <canvas class="hero__canvas" id="heroCanvas"></canvas>
+    </div>
+
+    <div class="hero__content">
+      <div class="hero__badge reveal-up">
+        <span class="hero__badge-dot"></span>
+        Web Development · Penrith, NSW
+      </div>
+
+      <h1 class="hero__headline">
+        <span class="hero__line reveal-up" style="--d:0.1s">Websites that</span>
+        <span class="hero__line hero__line--accent reveal-up" style="--d:0.25s">
+          <em>actually</em>
+          <svg class="hero__underline" viewBox="0 0 300 18" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M4 14C60 4 140 2 296 10" stroke="#cbfcc4" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="hero__line reveal-up" style="--d:0.4s">grow your business</span>
+      </h1>
+
+      <p class="hero__sub reveal-up" style="--d:0.55s">
+        We're Defyn — Penrith's go-to web development agency. We design, build and support high-performance websites and e-commerce stores that turn visitors into customers.
+      </p>
+
+      <div class="hero__actions reveal-up" style="--d:0.7s">
+        <a href="#contact" class="btn btn--primary">
+          Get a Free Consult
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="tel:0298344119" class="btn btn--ghost">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+          02 9834 4119
+        </a>
+      </div>
+
+      <div class="hero__stats reveal-up" style="--d:0.85s">
+        <div class="hero__stat">
+          <strong class="counter" data-target="150">0</strong><span>+</span>
+          <p>Projects Delivered</p>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <strong class="counter" data-target="9">0</strong><span>+</span>
+          <p>Years Experience</p>
+        </div>
+        <div class="hero__stat-divider"></div>
+        <div class="hero__stat">
+          <strong class="counter" data-target="98">0</strong><span>%</span>
+          <p>Client Satisfaction</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__scroll">
+      <div class="hero__scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+
+    <!-- Floating tech badges -->
+    <div class="hero__badges-float">
+      <div class="badge-float badge-float--1 reveal-float">WordPress</div>
+      <div class="badge-float badge-float--2 reveal-float">Shopify</div>
+      <div class="badge-float badge-float--3 reveal-float">Webflow</div>
+      <div class="badge-float badge-float--4 reveal-float">React</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       MARQUEE
+  ============================================================ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>Web Design</span><span class="marquee__dot">✦</span>
+      <span>Web Development</span><span class="marquee__dot">✦</span>
+      <span>E-Commerce</span><span class="marquee__dot">✦</span>
+      <span>WordPress</span><span class="marquee__dot">✦</span>
+      <span>Shopify</span><span class="marquee__dot">✦</span>
+      <span>SEO</span><span class="marquee__dot">✦</span>
+      <span>Penrith NSW</span><span class="marquee__dot">✦</span>
+      <span>Branding</span><span class="marquee__dot">✦</span>
+      <span>Web Hosting</span><span class="marquee__dot">✦</span>
+      <!-- Duplicate for seamless loop -->
+      <span>Web Design</span><span class="marquee__dot">✦</span>
+      <span>Web Development</span><span class="marquee__dot">✦</span>
+      <span>E-Commerce</span><span class="marquee__dot">✦</span>
+      <span>WordPress</span><span class="marquee__dot">✦</span>
+      <span>Shopify</span><span class="marquee__dot">✦</span>
+      <span>SEO</span><span class="marquee__dot">✦</span>
+      <span>Penrith NSW</span><span class="marquee__dot">✦</span>
+      <span>Branding</span><span class="marquee__dot">✦</span>
+      <span>Web Hosting</span><span class="marquee__dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       SERVICES
+  ============================================================ -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag reveal-up">What we do</p>
+        <h2 class="section-title reveal-up">Full-spectrum web<br/><em>development services</em></h2>
+        <p class="section-sub reveal-up">Everything your business needs to dominate online — built right here in Penrith.</p>
+      </div>
+
+      <div class="services__grid">
+        <div class="service-card reveal-card" data-index="0">
+          <div class="service-card__num">01</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="8" width="40" height="28" rx="3"/><path d="M16 36l-4 6M32 36l4 6M12 42h24"/><path d="M4 28h40"/></svg>
+          </div>
+          <h3>Custom Web Design</h3>
+          <p>Bespoke designs crafted to reflect your brand and convert your ideal customers — no templates, no shortcuts.</p>
+          <ul class="service-card__list">
+            <li>UI/UX Design</li>
+            <li>Responsive Layouts</li>
+            <li>Brand Integration</li>
+          </ul>
+          <div class="service-card__hover"></div>
+        </div>
+
+        <div class="service-card reveal-card" data-index="1">
+          <div class="service-card__num">02</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 12l8 6-8 6M20 24h20"/><rect x="4" y="4" width="40" height="40" rx="4"/></svg>
+          </div>
+          <h3>Web Development</h3>
+          <p>Pixel-perfect, lightning-fast websites built on WordPress, Shopify, Webflow or custom stacks — engineered to perform.</p>
+          <ul class="service-card__list">
+            <li>WordPress & Shopify</li>
+            <li>Custom CMS</li>
+            <li>API Integrations</li>
+          </ul>
+          <div class="service-card__hover"></div>
+        </div>
+
+        <div class="service-card reveal-card" data-index="2">
+          <div class="service-card__num">03</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 12h36M6 24h36M6 36h24"/><circle cx="40" cy="36" r="6"/><path d="M37 36h6M40 33v6"/></svg>
+          </div>
+          <h3>E-Commerce</h3>
+          <p>Scalable online stores that make buying effortless. From product pages to checkout — optimised for conversions.</p>
+          <ul class="service-card__list">
+            <li>Shopify Development</li>
+            <li>WooCommerce</li>
+            <li>Payment Gateways</li>
+          </ul>
+          <div class="service-card__hover"></div>
+        </div>
+
+        <div class="service-card reveal-card" data-index="3">
+          <div class="service-card__num">04</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="24" cy="24" r="18"/><path d="M24 6v18l10 6"/></svg>
+          </div>
+          <h3>SEO & Performance</h3>
+          <p>SEO built in from day one. We optimise speed, structure and content so Google sends you the right traffic.</p>
+          <ul class="service-card__list">
+            <li>On-Page SEO</li>
+            <li>Core Web Vitals</li>
+            <li>Local SEO Penrith</li>
+          </ul>
+          <div class="service-card__hover"></div>
+        </div>
+
+        <div class="service-card reveal-card" data-index="4">
+          <div class="service-card__num">05</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="10" y="4" width="28" height="40" rx="2"/><path d="M18 12h12M18 18h12M18 24h8"/></svg>
+          </div>
+          <h3>Branding & Identity</h3>
+          <p>From logo to full brand system — we build the visual identity that makes your business impossible to ignore.</p>
+          <ul class="service-card__list">
+            <li>Logo Design</li>
+            <li>Brand Guidelines</li>
+            <li>Style Systems</li>
+          </ul>
+          <div class="service-card__hover"></div>
+        </div>
+
+        <div class="service-card reveal-card" data-index="5">
+          <div class="service-card__num">06</div>
+          <div class="service-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M24 4l18 10v20L24 44 6 34V14z"/><path d="M24 44V24M6 14l18 10 18-10"/></svg>
+          </div>
+          <h3>Hosting & Support</h3>
+          <p>Managed hosting, security, backups and ongoing support — we keep your website running so you don't have to.</p>
+          <ul class="service-card__list">
+            <li>Managed WordPress</li>
+            <li>Security & Backups</li>
+            <li>Priority Support</li>
+          </ul>
+          <div class="service-card__hover"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       APPROACH / PROCESS
+  ============================================================ -->
+  <section class="approach section" id="approach">
+    <div class="container">
+      <div class="approach__inner">
+        <div class="approach__left">
+          <p class="section-tag reveal-up">How we work</p>
+          <h2 class="section-title reveal-up">Our proven<br/><em>3-step approach</em></h2>
+          <p class="section-sub reveal-up">
+            We've refined our process over 9+ years and 150+ projects to deliver websites that look incredible and actually perform.
+          </p>
+          <a href="#contact" class="btn btn--primary reveal-up" style="--d:0.3s; margin-top: 2rem; display: inline-flex;">
+            Start Your Project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+
+        <div class="approach__steps">
+          <div class="step reveal-step">
+            <div class="step__num">01</div>
+            <div class="step__content">
+              <h3>Design</h3>
+              <p>We deep-dive into your brand, goals and audience. Then we craft a strategic, beautiful design that connects and converts. You see exactly what you're getting before a single line of code is written.</p>
+              <div class="step__tags">
+                <span>Discovery Workshop</span>
+                <span>Wireframing</span>
+                <span>UI Prototypes</span>
+              </div>
+            </div>
+            <div class="step__line"></div>
+          </div>
+
+          <div class="step reveal-step" style="--d: 0.15s">
+            <div class="step__num">02</div>
+            <div class="step__content">
+              <h3>Build</h3>
+              <p>Our developers bring the vision to life with clean, maintainable code. Fast load times, rock-solid structure, and SEO best-practices baked in from the first commit.</p>
+              <div class="step__tags">
+                <span>WordPress / Shopify</span>
+                <span>Custom Dev</span>
+                <span>QA Testing</span>
+              </div>
+            </div>
+            <div class="step__line"></div>
+          </div>
+
+          <div class="step reveal-step" style="--d: 0.3s">
+            <div class="step__num">03</div>
+            <div class="step__content">
+              <h3>Support</h3>
+              <p>Launch is just the beginning. We monitor, maintain and evolve your site — with real humans answering the phone right here in Penrith.</p>
+              <div class="step__tags">
+                <span>Managed Hosting</span>
+                <span>Ongoing Updates</span>
+                <span>Monthly Reports</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SOCIAL PROOF / MARQUEE LOGOS
+  ============================================================ -->
+  <section class="proof section" id="work">
+    <div class="container">
+      <div class="section-header">
+        <p class="section-tag reveal-up">Why Defyn</p>
+        <h2 class="section-title reveal-up">Trusted by businesses<br/><em>across Penrith & beyond</em></h2>
+      </div>
+
+      <div class="proof__cards">
+        <div class="testimonial reveal-card" data-index="0">
+          <div class="testimonial__stars">★★★★★</div>
+          <p>"Defyn completely transformed our online presence. Our enquiries have tripled since the new website launched. The team actually gets what a local business needs."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">JM</div>
+            <div>
+              <strong>James M.</strong>
+              <span>Trade Services, Penrith</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial reveal-card" data-index="1">
+          <div class="testimonial__stars">★★★★★</div>
+          <p>"From concept to launch in under 6 weeks. The design is stunning, it loads instantly, and our Google rankings have climbed every single month."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">SR</div>
+            <div>
+              <strong>Sarah R.</strong>
+              <span>Retail Brand, Western Sydney</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial reveal-card" data-index="2">
+          <div class="testimonial__stars">★★★★★</div>
+          <p>"Finally a web agency that speaks plain English and delivers on their promises. Best investment we've made for our business."</p>
+          <div class="testimonial__author">
+            <div class="testimonial__avatar">DK</div>
+            <div>
+              <strong>David K.</strong>
+              <span>Professional Services, Penrith</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech stack showcase -->
+      <div class="stack-showcase reveal-up" style="--d:0.4s">
+        <p class="stack-showcase__label">Technologies we master</p>
+        <div class="stack-logos">
+          <div class="stack-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 6.338-5.163 11.5-11.5 11.5S.787 18.338.787 12 5.95.5 12.287.5c3.168 0 6.031 1.27 8.123 3.34L18.005 6.245C16.312 4.545 13.964 3.5 11.5 3.5c-4.694 0-8.5 3.806-8.5 8.5s3.806 8.5 8.5 8.5c3.955 0 7.293-2.703 8.226-6.375H11.5V11.5h10c.107.5.163 1.02.163 1.5z"/></svg>
+            WordPress
+          </div>
+          <div class="stack-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.515 12.23c0 4.695-3.602 8.5-8.046 8.5-4.444 0-8.047-3.805-8.047-8.5s3.603-8.5 8.047-8.5c4.444 0 8.046 3.805 8.046 8.5zm-8.046-3.93c-2.178 0-3.943 1.762-3.943 3.93s1.765 3.93 3.943 3.93c2.177 0 3.942-1.762 3.942-3.93s-1.765-3.93-3.942-3.93z"/></svg>
+            Shopify
+          </div>
+          <div class="stack-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-15a5 5 0 100 10A5 5 0 0012 7z"/></svg>
+            Webflow
+          </div>
+          <div class="stack-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M14.23 12.004a2.236 2.236 0 01-2.235 2.236 2.236 2.236 0 01-2.236-2.236 2.236 2.236 0 012.235-2.236 2.236 2.236 0 012.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38a2.167 2.167 0 00-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44a23.476 23.476 0 00-3.107-.534A23.892 23.892 0 0012 5.585a23.921 23.921 0 00-1.769 2.233 23.594 23.594 0 00-3.113.538 15.02 15.02 0 01-.254-1.42c-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.61-.127zm-.4 3.427c-.51.362-1.006.76-1.488 1.19-.494-1.277-.85-2.476-.985-3.478.504.179 1.02.426 1.47.81.18.153.327.32.462.496a1.484 1.484 0 01.54-.019zm-3.682.065c.135.998-.319 2.198-.83 3.475-.48-.428-.977-.826-1.486-1.188.134-.176.282-.343.461-.497.45-.383.966-.63 1.855-.79zm2.48.8c.45.5.895 1.035 1.319 1.614a25.895 25.895 0 01-2.638 0c.424-.579.87-1.115 1.32-1.614zM12 6.87c.344.4.686.829 1.024 1.287-.338.22-.682.45-1.024.695-.342-.245-.688-.474-1.024-.695.338-.458.68-.887 1.024-1.287z"/></svg>
+            React
+          </div>
+          <div class="stack-logo">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.75 0L24 6v12l-12.25 6L0 18V6zm0 1.75L1.5 7.125v9.75L11.75 22.25l10.25-5.375v-9.75z"/></svg>
+            WooCommerce
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LOCAL PENRITH SECTION
+  ============================================================ -->
+  <section class="local section">
+    <div class="container">
+      <div class="local__inner">
+        <div class="local__visual reveal-up">
+          <div class="local__map-card">
+            <div class="local__map-pulse">
+              <div class="local__map-dot"></div>
+            </div>
+            <svg class="local__map-icon" viewBox="0 0 48 48" fill="none" stroke="#cbfcc4" stroke-width="1.5">
+              <path d="M24 4C16.268 4 10 10.268 10 18c0 11.314 14 26 14 26s14-14.686 14-26c0-7.732-6.268-14-14-14z"/>
+              <circle cx="24" cy="18" r="5"/>
+            </svg>
+            <div class="local__map-label">Penrith, NSW 2750</div>
+          </div>
+          <div class="local__stat-cards">
+            <div class="local__stat-card">
+              <strong>Local</strong>
+              <span>Based in Penrith — we know this market</span>
+            </div>
+            <div class="local__stat-card">
+              <strong>Fast</strong>
+              <span>Websites live in as little as 4 weeks</span>
+            </div>
+            <div class="local__stat-card">
+              <strong>Proven</strong>
+              <span>9+ years, 150+ successful projects</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="local__text">
+          <p class="section-tag reveal-up">Local expertise</p>
+          <h2 class="section-title reveal-up">
+            Penrith's web partner — not just another agency
+          </h2>
+          <p class="reveal-up" style="--d:0.2s; color: var(--cream-70); line-height: 1.7; margin: 1.5rem 0;">
+            We understand Western Sydney business. We know what Penrith customers search for, how they behave online, and what makes them pick up the phone. Our local knowledge combined with enterprise-level craft means your website doesn't just look great — it wins business.
+          </p>
+          <div class="local__features reveal-up" style="--d:0.35s">
+            <div class="local__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#cbfcc4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Local SEO for Penrith searches
+            </div>
+            <div class="local__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#cbfcc4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Face-to-face meetings available
+            </div>
+            <div class="local__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#cbfcc4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Real humans, real support — AEST hours
+            </div>
+            <div class="local__feature">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#cbfcc4" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              Australian-hosted, GDPR-ready infrastructure
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       LEAD CAPTURE FORM
+  ============================================================ -->
+  <section class="contact section" id="contact">
+    <div class="contact__bg">
+      <div class="contact__orb contact__orb--1"></div>
+      <div class="contact__orb contact__orb--2"></div>
+    </div>
+    <div class="container">
+      <div class="contact__inner">
+        <div class="contact__left">
+          <p class="section-tag reveal-up">Let's talk</p>
+          <h2 class="section-title contact__title reveal-up">
+            Ready to build<br/>something <em>remarkable?</em>
+          </h2>
+          <p class="reveal-up" style="--d:0.2s; color: var(--cream-70); line-height: 1.7; margin: 1.5rem 0 2rem;">
+            Tell us about your project and we'll get back to you within one business day with ideas and a no-obligation quote.
+          </p>
+
+          <div class="contact__info reveal-up" style="--d:0.35s">
+            <a href="tel:0298344119" class="contact__info-item">
+              <div class="contact__info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.63A2 2 0 012 .82h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <span>Call us directly</span>
+                <strong>02 9834 4119</strong>
+              </div>
+            </a>
+            <a href="mailto:hello@defyn.com.au" class="contact__info-item">
+              <div class="contact__info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <span>Email us</span>
+                <strong>hello@defyn.com.au</strong>
+              </div>
+            </a>
+            <div class="contact__info-item">
+              <div class="contact__info-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span>Based in</span>
+                <strong>Penrith, NSW 2750</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact__form-wrap reveal-up" style="--d:0.3s">
+          <form class="contact__form" id="leadForm" novalidate>
+            <div class="form-group">
+              <label for="name">Full Name *</label>
+              <input type="text" id="name" name="name" placeholder="John Smith" required autocomplete="name" />
+              <span class="form-error">Please enter your name</span>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="john@company.com.au" required autocomplete="email" />
+                <span class="form-error">Please enter a valid email</span>
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" placeholder="04XX XXX XXX" autocomplete="tel" />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="business">Business Name</label>
+              <input type="text" id="business" name="business" placeholder="Your Business Name" autocomplete="organization" />
+            </div>
+
+            <div class="form-group">
+              <label for="service">What can we help with? *</label>
+              <div class="form-select-wrap">
+                <select id="service" name="service" required>
+                  <option value="" disabled selected>Select a service...</option>
+                  <option value="new-website">Brand New Website</option>
+                  <option value="redesign">Website Redesign</option>
+                  <option value="ecommerce">E-Commerce Store</option>
+                  <option value="seo">SEO & Performance</option>
+                  <option value="branding">Branding & Identity</option>
+                  <option value="hosting">Hosting & Support</option>
+                  <option value="other">Something Else</option>
+                </select>
+                <svg class="form-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+              <span class="form-error">Please select a service</span>
+            </div>
+
+            <div class="form-group">
+              <label for="budget">Budget Range</label>
+              <div class="form-select-wrap">
+                <select id="budget" name="budget">
+                  <option value="" disabled selected>Select your budget...</option>
+                  <option value="under-3k">Under $3,000</option>
+                  <option value="3k-5k">$3,000 – $5,000</option>
+                  <option value="5k-10k">$5,000 – $10,000</option>
+                  <option value="10k-20k">$10,000 – $20,000</option>
+                  <option value="20k+">$20,000+</option>
+                  <option value="not-sure">Not Sure Yet</option>
+                </select>
+                <svg class="form-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Tell us about your project *</label>
+              <textarea id="message" name="message" rows="4" placeholder="Share any details about your project, timeline, or goals..." required></textarea>
+              <span class="form-error">Please tell us about your project</span>
+            </div>
+
+            <div class="form-group form-group--checkbox">
+              <label class="checkbox-label">
+                <input type="checkbox" name="newsletter" id="newsletter" />
+                <span class="checkbox-custom"></span>
+                I'd like to receive web tips and insights from Defyn
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn--primary btn--full" id="submitBtn">
+              <span class="btn-text">Send My Project Brief</span>
+              <span class="btn-loading" hidden>
+                <svg class="spinner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10" stroke-opacity="0.3"/><path d="M12 2a10 10 0 0110 10"/></svg>
+                Sending...
+              </span>
+              <svg class="btn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </button>
+
+            <p class="form-privacy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Your details are safe with us. We never share your information.
+            </p>
+          </form>
+
+          <!-- Success state -->
+          <div class="form-success" id="formSuccess" hidden>
+            <div class="form-success__icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#cbfcc4" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>Message received!</h3>
+            <p>Thanks for reaching out. A member of our Penrith team will be in touch within one business day.</p>
+            <a href="https://defyn.com.au" class="btn btn--ghost" target="_blank">Visit defyn.com.au</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <a href="https://defyn.com.au" class="nav__logo footer__logo" target="_blank" rel="noopener">
+            <svg width="110" height="32" viewBox="0 0 110 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="0" y="26" font-family="Plus Jakarta Sans, Arial" font-weight="800" font-size="28" fill="currentColor" letter-spacing="-1">defyn</text>
+              <circle cx="104" cy="8" r="5" fill="#cbfcc4"/>
+            </svg>
+          </a>
+          <p>Your digital partner in Penrith and across Australia. We design, build and support websites that grow your business.</p>
+        </div>
+
+        <div class="footer__links">
+          <h4>Services</h4>
+          <ul>
+            <li><a href="#services">Web Design</a></li>
+            <li><a href="#services">Web Development</a></li>
+            <li><a href="#services">E-Commerce</a></li>
+            <li><a href="#services">SEO</a></li>
+            <li><a href="#services">Branding</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__links">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="https://defyn.com.au/about" target="_blank">About</a></li>
+            <li><a href="https://defyn.com.au/work" target="_blank">Our Work</a></li>
+            <li><a href="https://defyn.com.au/insights" target="_blank">Insights</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer__contact">
+          <h4>Get in touch</h4>
+          <a href="tel:0298344119">02 9834 4119</a>
+          <a href="mailto:hello@defyn.com.au">hello@defyn.com.au</a>
+          <p>Penrith NSW 2750</p>
+          <div class="footer__social">
+            <a href="https://www.facebook.com/defyndigital" target="_blank" aria-label="Facebook" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/defyn_digital/" target="_blank" aria-label="Instagram" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/company/defyn-digital" target="_blank" aria-label="LinkedIn" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>© 2026 Defyn Digital. All rights reserved. ABN: Defyn Digital Pty Ltd.</p>
+        <p><a href="https://defyn.com.au/privacy" target="_blank">Privacy Policy</a> · <a href="https://defyn.com.au/terms" target="_blank">Terms</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
